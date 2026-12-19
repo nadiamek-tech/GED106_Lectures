@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lab 12 · Iterative Feedback and Refinement</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Schibsted+Grotesk:wght@400;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<link rel="stylesheet" href="assets/course.css?v=20261219">
+<style>
+:root{--wk:#9A5B13;--wk-soft:rgba(154,91,19,.10);--wk-d:#F0B66E;--wk-soft-d:rgba(240,182,110,.14)}
+.g6-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g6-two>div{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:10px 12px;font-family:var(--f-display);font-size:.9rem}
+.g6-two b{display:block;margin-bottom:4px}.g6-two .bad b{color:var(--bad,#b42318)}.g6-two .good b{color:var(--good,#1a7f37)}
+@media (max-width:620px){.g6-two{grid-template-columns:minmax(0,1fr)}}
+
+</style>
+</head>
+<body>
+<script src="assets/professor.js?v=20261219"></script>
+<script src="assets/course-data.js?v=20261219"></script>
+<script src="assets/supports.js?v=20261219"></script>
+<script src="assets/course.js?v=20261219"></script>
+<script src="assets/credentials.js?v=20261219"></script>
+<script src="assets/kb.js?v=20261219"></script>
+<script src="assets/search-index.js?v=20261219"></script>
+<script src="assets/assistant.js?v=20261219"></script>
+<script src="assets/onepage.js?v=20261219"></script>
+<script src="assets/w-extra.js?v=20261219"></script>
+<script src="assets/g106-activities.js?v=20261219"></script>
+<script src="assets/g106-week.js?v=20261219"></script>
+<script>
+const {W}=Lecture;
+Lecture.mount({
+  id:'g106-lab12', course:'GED 106', week:12, clo:'4, 5', lab:true, noExtras:true, keepStart:true, short:'Lab 12 · Iterative Feedback and Refinement',
+  title:'Lab 12 · Iterative Feedback and Refinement',
+  meta:'Lab · Week 12 · Reading: Klidas & Hanegan (2022), Chapter 10',
+  scenes:[
+  { part:1, nav:'Goal', title:'Today: improve your project with feedback',
+    narration:['Bring your report draft and your Power BI file. You give feedback to two teams, receive feedback from two teams, and leave with a revised version.'],
+    fig:{label:'90 minutes', flow:[
+      {t:'Swap',s:'10 min',d:'Give your draft to another team.'},
+      {t:'Review',s:'25 min',d:'Two reviews with the feedback grid.'},
+      {t:'Decide',s:'10 min',d:'Your team chooses what to change.'},
+      {t:'Revise',s:'40 min',d:'Change the report and the dashboard.'},
+      {t:'Log',s:'5 min',d:'Write what you changed (report section 8).'}]} },
+  { part:1, type:'activity', nav:'Feedback grid', title:'Give feedback: I like · I wish · What if',
+    narration:['Read the other team’s dashboard for one minute before you look at the report. Then fill the grid.'],
+    src:'Stanford d.school (2018), Design thinking bootleg: feedback capture grid.',
+    fig:{label:'Stanford d.school · Feedback grid', build:el=>G6.routine(el,{id:'lab12-fb',model:'Stanford d.school',routine:'Feedback grid',
+      steps:[['In 10 seconds…','What did you understand from the dashboard alone?'],['I like…','One strength.'],['I wish…','The most important thing to fix.'],['What if…','One idea to try.']]})} },
+  { part:1, type:'activity', nav:'Peer review form', title:'Collect at least 10 peer reviews',
+    narration:['Share your Microsoft Forms review link with classmates outside your team. You need 10 or more answers for report section 8.'],
+    fig:{label:'Project lab · Step 4', build:el=>G6.open(el,{eyebrow:'Project lab',title:'Peer review survey',what:'Build your review form from the template, share it, read the answers.',href:'lab-11.html',label:'Open the project lab →'})} },
+  { part:1, nav:'Revise', title:'Revise: fix the biggest issue first',
+    narration:['Rank the feedback: what changes the reader’s understanding most? Fix that first: usually the question, a message title, or a wrong chart type.'],
+    fig:{label:'Revision log · report section 8', build:el=>W.worksheet(el,{id:'g106-lab12-log',title:'GED 106 · Lab 12 · Revision log',fields:[
+      {l:'Feedback we received (main points)',rows:3},{l:'What we changed, and why',rows:3},{l:'What we decided not to change, and why',rows:2}]})} },
+  { part:4, type:'practise', nav:'Checklist', title:'Before you leave',
+    narration:['Tick what is done.'],
+    fig:{label:'Checklist', build:el=>WX.ticks(el,['Two reviews given','Two reviews received','Peer review form shared','One chart improved','Revision log written','Files saved to OneDrive'],[[0,'start'],[3,'half way'],[6,'done: see you in Lab 13']])} }
+  ]
+});
+
+</script>
+</body>
+</html>

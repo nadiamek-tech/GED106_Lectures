@@ -1,5 +1,5 @@
 /* Course portal · shared by every course site (same file in each repo).
-   Reads window.COURSE from assets/course-info.js. Only that file changes from course to course.
+   Reads window.COURSE from assets/course-data.js. Only that file changes from course to course.
    Portal.header(cur)  sticky menu: code + title · Home · Lectures · Labs · Exams · extras (C.navExtra) · Theme
    Portal.home()       main page: hero, 3 buttons, help agents, FAQ, calendar, CLOs and grades, submissions
    Portal.calendar(el) Portal.examCards(el) Portal.submissions(el)  pieces reused on other pages */

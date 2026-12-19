@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Week 12 · Begin Your Data & Analytics Journey</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Schibsted+Grotesk:wght@400;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<link rel="stylesheet" href="assets/course.css?v=20261219">
+<style>
+:root{--wk:#9A5B13;--wk-soft:rgba(154,91,19,.10);--wk-d:#F0B66E;--wk-soft-d:rgba(240,182,110,.14)}
+.g6-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g6-two>div{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:10px 12px;font-family:var(--f-display);font-size:.9rem}
+.g6-two b{display:block;margin-bottom:4px}.g6-two .bad b{color:var(--bad,#b42318)}.g6-two .good b{color:var(--good,#1a7f37)}
+@media (max-width:620px){.g6-two{grid-template-columns:minmax(0,1fr)}}
+
+</style>
+</head>
+<body>
+<script src="assets/professor.js?v=20261219"></script>
+<script src="assets/course-data.js?v=20261219"></script>
+<script src="assets/supports.js?v=20261219"></script>
+<script src="assets/course.js?v=20261219"></script>
+<script src="assets/credentials.js?v=20261219"></script>
+<script src="assets/kb.js?v=20261219"></script>
+<script src="assets/search-index.js?v=20261219"></script>
+<script src="assets/assistant.js?v=20261219"></script>
+<script src="assets/onepage.js?v=20261219"></script>
+<script src="assets/w-extra.js?v=20261219"></script>
+<script src="assets/g106-activities.js?v=20261219"></script>
+<script src="assets/g106-week.js?v=20261219"></script>
+<script>
+const {W}=Lecture;
+/* ---------- self-assessment: the four pillars of data literacy (Week 2), rated 1–4 ---------- */
+function selfCheck(el){
+  const P=[['Read','Read a chart or table and say what it shows','week-05.html'],['Work with','Collect, clean and organise data in Excel','lab-06.html'],['Analyse','Find patterns and explain why they happen','week-04.html'],['Communicate','Tell a clear data story to an audience','week-11.html']];
+  const key='g106-w12-self'; let v; try{ v=JSON.parse(localStorage.getItem(key)||'null'); }catch(e){} v=v||[2,2,2,2];
+  el.innerHTML=`<div class="sc">${P.map((p,i)=>`<label class="sc-r"><span><b>${p[0]}</b><small>${p[1]}</small></span><input type="range" min="1" max="4" step="1" value="${v[i]}" data-i="${i}" aria-label="${p[0]}"><output>${v[i]}</output></label>`).join('')}</div><p class="sc-out"></p><p class="mono" style="color:var(--muted);margin:4px 0 0">1 = just starting · 4 = confident. Saved on this device only.</p>`;
+  const out=el.querySelector('.sc-out');
+  const show=()=>{ const lo=Math.min(...v), i=v.indexOf(lo); out.innerHTML=`Your next step: <b>${P[i][0]}</b>. Revise <a href="${P[i][2]}">this class</a>, then take the Data Nerd unit at the end of the page.`; };
+  el.querySelectorAll('input').forEach(r=>r.addEventListener('input',()=>{ v[+r.dataset.i]=+r.value; r.nextElementSibling.textContent=r.value; try{ localStorage.setItem(key,JSON.stringify(v)); }catch(e){} show(); }));
+  show();
+}
+/* ---------- flatten the curve: same number of cases, spread over time (illustrative) ---------- */
+function curve(el){
+  const g=(mu,sd,h)=>{ let d=''; for(let x=0;x<=480;x+=8){ const y=h*Math.exp(-((x-mu)**2)/(2*sd*sd)); d+=(x?'L':'M')+(30+x)+' '+(200-y).toFixed(1); } return d; };
+  el.innerHTML=`<svg viewBox="0 0 520 230" role="img" aria-label="Two epidemic curves and a hospital capacity line">
+    <line x1="30" y1="200" x2="510" y2="200" stroke="currentColor"/><line x1="30" y1="20" x2="30" y2="200" stroke="currentColor"/>
+    <line x1="30" y1="118" x2="510" y2="118" stroke="currentColor" stroke-dasharray="5 4"/><text x="505" y="112" text-anchor="end" font-size="11" fill="currentColor">Hospital capacity</text>
+    <path d="${g(130,45,165)}" fill="none" stroke="#b42318" stroke-width="3"/><text x="150" y="30" font-size="12" fill="#b42318" font-weight="700">No measures</text>
+    <path d="${g(250,95,78)}" fill="none" stroke="var(--wk)" stroke-width="3"/><text x="330" y="140" font-size="12" fill="var(--wk)" font-weight="700">With measures</text>
+    <text x="270" y="220" text-anchor="middle" font-size="11" fill="currentColor">Time</text><text x="14" y="110" font-size="11" fill="currentColor" transform="rotate(-90 14 110)">New cases per day</text></svg>
+    <p class="mono" style="color:var(--muted);margin:4px 0 0">Illustrative curves, not real data.</p>`;
+}
+
+Lecture.mount({
+  id:'g106-w12', course:'GED 106', week:12, short:'Week 12 · Begin Your Data & Analytics Journey',
+  title:'Begin Your Data & Analytics Journey',
+  scenes:[
+  { nav:'Start here', title:'Where do you go from here with data?', minutes:5, narration:[] },
+
+  { nav:'Daily numbers', title:'Which number did you check in 2020?', kind:'activity', minutes:5,
+    narration:['Think back to 2020. Many people checked a COVID-19 number every day. Which one did you see most?'],
+    fig:{label:'Vote', build:el=>W.poll(el,{q:'Which COVID-19 number did you see most often?',opts:['New cases today','Total cases','Deaths','Vaccinations'],reveal:i=>['Daily new cases show change: a <b>descriptive</b> number about today.','Totals only grow. They hide whether things are getting better.','A lagging number: it reflects infections from weeks before.','A number about action: what was done in response.'][i]+' Each number answers a different question. Today: how to read them, and how to keep learning.'})} },
+
+  { nav:'Your journey', title:'Data literacy is a journey, not a test', minutes:10,
+    narration:['<b>Definition.</b> Morrow presents data literacy as a journey that anyone can begin, without a data science degree: you build skills step by step and use them in your own decisions.','Klidas and Hanegan describe it with a <b>competency framework</b>: technical skills (reading, working with and analysing data), soft skills (communicating, questioning) and mindsets (curiosity, critical thinking).'],
+    src:'Morrow (2024), Begin Your Data and Analytics Journey. Klidas & Hanegan (2022), Chapter 11.',
+    fig:{label:'Three parts of data literacy · Klidas & Hanegan Ch 11', html:`<div class="g6-plan"><div data-p="1"><b>Technical skills</b><span>Read, clean, analyse and chart data (Labs 1–11).</span></div><div data-p="2"><b>Soft skills</b><span>Communicate, ask good questions, work in a team.</span></div><div data-p="3"><b>Mindsets</b><span>Curiosity, creativity, critical thinking (Week 6).</span></div></div>`} },
+
+  { nav:'Where am I?', title:'Assess your data literacy', kind:'activity', minutes:8,
+    narration:['<b>Framework, step 1: assess.</b> Klidas and Hanegan start every journey with an honest assessment. Rate yourself on the four pillars from Week 2.'],
+    src:'Klidas & Hanegan (2022), Chapter 12: Assessing your data literacy maturity.',
+    fig:{label:'Self-assessment · four pillars', build:selfCheck} },
+
+  { nav:'Next steps', title:'Step by step: from assessing to sharing', minutes:7,
+    narration:['<b>The framework.</b> A personal plan has four steps. Each one uses something from this course.'],
+    fig:{label:'Your data journey', flow:[
+      {t:'Assess',s:'where you are',d:'Rate the four pillars. Pick the weakest.'},
+      {t:'Learn',s:'one skill',d:'One free unit: IBM Data Fundamentals or Power BI on Microsoft Learn.'},
+      {t:'Practise',s:'on real data',d:'Your project data set, or open data from your field.'},
+      {t:'Share',s:'one insight',d:'A chart with a message title, for a real audience.'}]} },
+
+  { nav:'COVID-19 dashboards', title:'COVID-19 and data: the dashboard everyone checked', type:'case', minutes:10,
+    narration:['<b>Around us.</b> In January 2020, a team at Johns Hopkins University launched a public online dashboard that mapped COVID-19 cases by country in near real time. It became one of the most visited data products in the world.','Governments, journalists and families used the same numbers to make decisions every day.'],
+    src:'Dong, E., Du, H., & Gardner, L. (2020). An interactive web-based dashboard to track COVID-19 in real time. <i>The Lancet Infectious Diseases, 20</i>(5), 533–534.',
+    fig:{label:'Case · Johns Hopkins CSSE dashboard', build:el=>W.news(el,{outlet:'The Lancet Infectious Diseases',date:'2020',head:'An interactive web-based dashboard to track COVID-19 in real time',dek:'Dong, Du & Gardner describe how the dashboard collected and mapped case data.',url:'https://doi.org/10.1016/S1473-3099(20)30120-1'})} },
+
+  { nav:'Four levels in a pandemic', title:'The four levels of analytics during COVID-19', minutes:8,
+    narration:['<b>Step by step.</b> The four levels of analytics from Week 4 were all used during the pandemic.'],
+    src:'Morrow (2024), Chapter 2. Klidas & Hanegan (2022), Chapter 2.',
+    fig:{label:'Four levels · one pandemic', flow:[
+      {t:'Descriptive',s:'what happened?',d:'New cases per day, by country.'},
+      {t:'Diagnostic',s:'why?',d:'Which events or places spread the virus.'},
+      {t:'Predictive',s:'what will happen?',d:'Models of how many hospital beds would be needed.'},
+      {t:'Prescriptive',s:'what should we do?',d:'Distancing rules, testing, vaccination priorities.'}]} },
+
+  { nav:'Flatten the curve', title:'What it means: “flatten the curve”', minutes:7,
+    narration:['<b>What it means.</b> The same number of infections, spread over more time, keeps the daily number under hospital capacity. One chart turned a prediction into a public action.','<b>Read with care:</b> case numbers depend on how many tests were done; totals hide change; per-capita numbers are needed to compare countries.'],
+    fig:{label:'Illustrative · same total, different shape', build:curve} },
+
+  { nav:'Data and AI', title:'Data literacy in the age of AI', minutes:8,
+    narration:['<b>Definition.</b> AI tools now write summaries and charts from data in seconds. Morrow’s second edition adds a chapter on data literacy in the age of AI: the skills from this course are how you check what AI gives you.'],
+    src:'Morrow (2024), Data Literacy in the Age of AI.',
+    fig:{label:'Before you trust an AI answer about data', flow:[
+      {t:'Source',s:'where from?',d:'Which data set, which year?'},
+      {t:'Numbers',s:'check one',d:'Recalculate one number in Excel.'},
+      {t:'Chart',s:'fair?',d:'Axis from zero, right chart type.'},
+      {t:'Decide',s:'yourself',d:'The decision and the responsibility stay with you.'}]} },
+
+  { nav:'Exam takeaways', full:true, title:'Exam takeaways · Week 12', kind:'exam', minutes:5,
+    narration:['Revise the map, then answer the questions before opening the hints.'],
+    fig:{mindmap:{center:'Your data journey',branches:[{t:'Competencies',items:['Technical skills','Soft skills','Mindsets']},{t:'Journey',items:['Assess','Learn','Practise','Share']},{t:'COVID-19',items:['Public dashboards','Four levels of analytics','Flatten the curve']},{t:'Read with care',items:['Testing changes cases','Totals hide change','Compare per capita']},{t:'AI',items:['Check the source','Recalculate one number','You decide']}]},
+      build:el=>W.practice(el,[
+      {q:'Name the three parts of the data literacy competency framework and give one example of each.',hint:'Technical skills (cleaning data in Excel), soft skills (communicating), mindsets (curiosity).'},
+      {q:'Use the four levels of analytics to describe one COVID-19 decision.',hint:'Descriptive: daily cases. Diagnostic: why they rose. Predictive: beds needed. Prescriptive: rules or vaccination priorities.'},
+      {q:'Why can two countries’ case numbers not be compared directly?',hint:'Different testing, different population size (use per capita), reporting delays.'}],{label:'Show hint',prefix:''})} },
+
+  { nav:'Exit check', title:'Exit check', kind:'check', minutes:5,
+    narration:['Four quick questions.'],
+    fig:{label:'Four questions', build:el=>W.quiz(el,[
+      {q:'A model estimates how many hospital beds will be needed next month. This is…',o:['descriptive','diagnostic','predictive','prescriptive'],a:2,why:'It estimates the future.'},
+      {q:'“Flatten the curve” means…',o:['fewer infections in total, at once','the same infections spread over time, under hospital capacity','stop counting cases','only count deaths'],a:1,why:'The peak is lower and later, so hospitals can cope.'},
+      {q:'Curiosity and critical thinking belong to which part of the competency framework?',o:['technical skills','soft skills','mindsets','tools'],a:2,why:'They are ways of thinking: mindsets.'},
+      {q:'An AI tool gives you a chart of your data. Your first step is to…',o:['publish it','check the source and recalculate one number','change the colours','ask another AI'],a:1,why:'Check before you trust.'}])} }
+  ]
+});
+
+</script>
+</body>
+</html>

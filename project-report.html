@@ -8,7 +8,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Schibsted+Grotesk:wght@400;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
 <link rel="stylesheet" href="assets/course.css?v=20261111">
-<link rel="stylesheet" href="assets/portal.css?v=20261111">
+<link rel="stylesheet" href="assets/portal.css?v=20261219">
+<link rel="stylesheet" href="assets/hub.css?v=20261219">
 <style>
 :root{--wk:#0E7490;--wk-soft:rgba(14,116,144,.10);--wk-d:#67E8F9;--wk-soft-d:rgba(103,232,249,.15)}
 body{font-family:var(--f-display);background:var(--bg);color:var(--ink);margin:0}
@@ -128,11 +129,12 @@ table.g td .view{font-size:.92rem;padding:4px}
 <script src="assets/search-index.js?v=20261111"></script>
 <script src="assets/assistant.js?v=20261111"></script>
 <script src="assets/professor.js?v=20261111"></script>
-<script src="assets/course-info.js?v=20261111"></script>
+<script src="assets/course-data.js?v=20261219"></script>
 <script src="assets/portal.js?v=20261111"></script>
+<script src="assets/hub.js?v=20261219"></script>
 <script src="assets/projects.js?v=20261118b"></script>
 <script>
-Portal.header('labs');
+Hub.top('assignments.html');
 const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const KEY='g106-report';
 let D={}; try{ D=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ D={}; }
@@ -142,7 +144,7 @@ const WHY={'Card':'One key number, shown big with its unit.','Bar (sorted)':'Com
 const RATE=['The title tells the main message','Key numbers found in 5 seconds','Each chart fits its question','Layout is easy to follow','Labels, units and colours are clear','The recommendation is convincing'];
 
 /* ---------- worked example (fictional) ---------- */
-const EX={title:'Lunch is the rush hour: one month at a campus café',team:'Team Latte',pdate:'Tuesday 1 December 2026',members:'Student A · 2024XXXX\nStudent B · 2024XXXX\nStudent C · 2024XXXX',section:'201',
+const EX={title:'Lunch is the rush hour: one month at a campus café',team:'Team Latte',pdate:'Option A · Week 14',members:'Student A · 2024XXXX\nStudent B · 2024XXXX\nStudent C · 2024XXXX',section:'201',
  intro:'Students queue for coffee between classes, and the café often runs out of popular drinks. We analysed one month of sales to help the owner plan staff and stock.',aud:'The café owner and the shift manager.',
  mq:'When is the café busiest, and which products bring most of the revenue?',sq0:'How much revenue did the café make in October, and is it growing week by week?',sq1:'Which items bring the most revenue?',sq2:'At which hours are most orders placed?',
  dsName:'Bean There café sales, October 2026 (fictional teaching data)',dsPub:'GED 106 course',dsYear:'2026',dsLink:'week-11.html',dsLic:'Teaching use',row:'one item sold in one order',nrows:'2,400',ncols:'8',
@@ -184,7 +186,7 @@ const REQ=['dash','forms'];
 let mode='edit';
 const src=()=>mode==='ex'?EX:D;
 const V=k=>String(src()[k]||'').trim();
-const PDATES=['Tuesday 1 December 2026','Tuesday 8 December 2026'];
+const PDATES=['Option A · Week 14','Option B · Week 15'];
 function PD(){ if(mode==='ex') return `<div class="view">${E(EX.pdate)}</div>`; return `<div class="pdr">${PDATES.map(d=>`<label><input type="radio" name="pdate" data-k="pdate" value="${d}" ${D.pdate===d?'checked':''}> ${d}</label>`).join('')}</div>`; }
 function F(k,ph,rows=2,tag='textarea'){ if(mode==='ex') return `<div class="view${V(k)?'':' empty'}">${E(V(k))||'—'}</div>`;
   return tag==='input'?`<input class="fld" data-k="${k}" value="${E(D[k]||'')}" placeholder="${E(ph)}" aria-label="${E(ph)}">`:`<textarea class="fld" data-k="${k}" rows="${rows}" placeholder="${E(ph)}" aria-label="${E(ph)}">${E(D[k]||'')}</textarea>`; }
@@ -285,7 +287,7 @@ async function makeDocx(blank){
   k.push(new Paragraph({children:[new TextRun({text:'GED 106 · SMART DECISIONS: DATA LITERACY & VISUALIZATION',size:20,color:TEAL,bold:true})],spacing:{before:1800,after:200},border:{top:{style:BorderStyle.SINGLE,size:48,color:TEAL,space:12}}}));
   k.push(new Paragraph({children:[new TextRun({text:'Project report',size:28,color:'5D6B78'})],spacing:{after:120}}));
   k.push(new Paragraph({children:[new TextRun({text:v('title')||(blank?'Report title: your main message':'Project report'),bold:true,size:52,color:DARK})],spacing:{after:600}}));
-  k.push(new Table({width:{size:100,type:WidthType.PERCENTAGE},rows:[['Team',v('team')],['Members',v('members')],['Section',v('section')],['Presentation date',v('pdate')||(blank?'☐ Tuesday 1 December 2026     ☐ Tuesday 8 December 2026':'')],['Instructor','Nadia'],['Tool','Microsoft Power BI Desktop'],['Date',blank?'':new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})]].map(([a,b])=>new TableRow({children:[cell(a,{b:1,sh:SOFT,c:DARK}),cell(b)]}))}));
+  k.push(new Table({width:{size:100,type:WidthType.PERCENTAGE},rows:[['Team',v('team')],['Members',v('members')],['Section',v('section')],['Presentation date',v('pdate')||(blank?'☐ Option A · Week 14     ☐ Option B · Week 15':'')],['Instructor','Nadia'],['Tool','Microsoft Power BI Desktop'],['Date',blank?'':new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})]].map(([a,b])=>new TableRow({children:[cell(a,{b:1,sh:SOFT,c:DARK}),cell(b)]}))}));
   k.push(new Paragraph({children:[new PageBreak()]}));
   for(const b of blocks(blank)){
     if(b.h) k.push(new Paragraph({heading:HeadingLevel.HEADING_1,children:[new TextRun({text:b.h,color:TEAL,bold:true,size:32})],spacing:{before:360,after:120},border:{bottom:{style:BorderStyle.SINGLE,size:8,color:TEAL,space:4}}}));

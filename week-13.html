@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Week 13 · Planning Capstone Projects</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Schibsted+Grotesk:wght@400;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<link rel="stylesheet" href="assets/course.css?v=20261219">
+<style>
+:root{--wk:#2F5D8A;--wk-soft:rgba(47,93,138,.10);--wk-d:#8DB8E6;--wk-soft-d:rgba(141,184,230,.14)}
+.g6-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g6-two>div{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:10px 12px;font-family:var(--f-display);font-size:.9rem}
+.g6-two b{display:block;margin-bottom:4px}.g6-two .bad b{color:var(--bad,#b42318)}.g6-two .good b{color:var(--good,#1a7f37)}
+@media (max-width:620px){.g6-two{grid-template-columns:minmax(0,1fr)}}
+
+</style>
+</head>
+<body>
+<script src="assets/professor.js?v=20261219"></script>
+<script src="assets/course-data.js?v=20261219"></script>
+<script src="assets/supports.js?v=20261219"></script>
+<script src="assets/course.js?v=20261219"></script>
+<script src="assets/credentials.js?v=20261219"></script>
+<script src="assets/kb.js?v=20261219"></script>
+<script src="assets/search-index.js?v=20261219"></script>
+<script src="assets/assistant.js?v=20261219"></script>
+<script src="assets/onepage.js?v=20261219"></script>
+<script src="assets/w-extra.js?v=20261219"></script>
+<script src="assets/g106-activities.js?v=20261219"></script>
+<script src="assets/g106-week.js?v=20261219"></script>
+<script>
+const {W}=Lecture;
+Lecture.mount({
+  id:'g106-w13', course:'GED 106', week:13, short:'Week 13 · Planning Capstone Projects',
+  title:'Planning Capstone Projects: From Insight to Proposal',
+  scenes:[
+  { nav:'Start here', title:'What makes a data project worth doing?', minutes:5, narration:[] },
+
+  { nav:'Sharp or vague?', title:'Sharp, vague or not answerable?', kind:'activity', minutes:8,
+    narration:['Sort each project question. A sharp question names who, what and how it is measured.'],
+    fig:{label:'Sort the questions', build:el=>W.sort(el,{buckets:['Sharp','Too vague','Not answerable with data'],items:[
+      {t:'Which product line brings the most sales in each branch, 2024?',a:0,why:'Clear measure (sales), groups (product line, branch) and period.'},
+      {t:'Is social media good or bad?',a:1,why:'No measure, no audience, no data set.'},
+      {t:'Do students who attend the prep course score higher in math?',a:0,why:'Two groups and one measured score.'},
+      {t:'What will be the most popular song in 2035?',a:2,why:'No data can answer it today.'},
+      {t:'Tourism in the UAE',a:1,why:'A topic, not a question: what about tourism, compared with what?'},
+      {t:'Did UAE tourist arrivals recover faster than the rest of the GCC after 2020?',a:0,why:'Measured (arrivals), compared, with a period.'}]})} },
+
+  { nav:'Field alignment', title:'Field alignment', minutes:10,
+    narration:['<b>Definition.</b> Field alignment means choosing a project that fits your major and an audience who must decide something. Klidas and Hanegan link every analysis to a goal: a <b>KPI</b> is a measure tied to that goal, while a metric is any measure you can count.'],
+    src:'Klidas & Hanegan (2022), Chapter 6: Aligning with organizational goals.',
+    fig:{label:'KPI or just a metric?', html:`<div class="g6-two"><div class="good"><b>KPI</b>Tied to a goal and a decision. Example: weekly sales per product line, for a manager who decides what to promote.</div><div><b>Metric</b>Anything you can count. Example: number of rows in the file, number of colours in a chart.</div></div>`} },
+
+  { nav:'↳ Step by step', title:'Field alignment · step by step', full:true,
+    narration:['Five steps, applied to a business student’s project.'],
+    fig:{label:'Applied · supermarket sales', html:`<div class="g6-steps">${[
+      ['Your field','Which major or interest?','Business'],
+      ['Audience','Who will use the dashboard?','A supermarket branch manager'],
+      ['Decision','What will they decide?','Which product line to promote next month'],
+      ['KPI','Which measure fits that goal?','Sales per product line, per branch'],
+      ['Data set','Which data has it?','Supermarket sales (one row per invoice)']].map((s,i)=>`<div class="g6-step"><span>${i+1}</span><div><b>${s[0]}</b><p>${s[1]}</p><p class="app"><i>Applied:</i> ${s[2]}</p></div></div>`).join('')}</div>`} },
+
+  { nav:'Problem framing', title:'Problem framing', minutes:10,
+    narration:['<b>Definition.</b> Framing the problem means writing one main measurable question, three supporting questions, and the scope: what is in, what is out. Klidas and Hanegan treat this as the business case and scope of a data project.','<b>Around us.</b> Projects fail more often from an unclear question than from a wrong formula.'],
+    src:'Klidas & Hanegan (2022), Chapter 13: Managing data and analytics projects.',
+    fig:{label:'Project proposal canvas', html:`<div class="g6-plan"><div data-p="1"><b>Main question</b><span>One measurable question.</span></div><div data-p="1"><b>Supporting questions</b><span>Three, one per chart.</span></div><div data-p="2"><b>Scope</b><span>In: years, places, groups. Out: what you will not study.</span></div><div data-p="3"><b>Data</b><span>Source, year, one row is…, key columns.</span></div><div data-p="4"><b>Risks</b><span>Missing values, small groups, privacy.</span></div></div>`} },
+
+  { nav:'Initial storyboard', title:'Initial storyboard of project goals', minutes:10,
+    narration:['<b>Definition.</b> A storyboard is the plan of your story before you build anything: one sticky note per idea, then you move them into order. Knaflic recommends it before opening any tool.','Sosulski adds: start from the <b>audience</b>. What do they already know? What do they need to see first?'],
+    src:'Knaflic (2015), Chapter 1. Sosulski (2019), Chapter 6: The audience.',
+    fig:{label:'Storyboard · six sticky notes', flow:[
+      {t:'Big Idea',s:'one sentence',d:'Your point of view and what is at stake.'},
+      {t:'Setup',s:'context',d:'Why this question matters now.'},
+      {t:'Q1–Q3',s:'one chart each',d:'Each supporting question becomes one visual.'},
+      {t:'Insight',s:'with a number',d:'What the data shows.'},
+      {t:'Action',s:'who does what',d:'The recommendation for your audience.'}]} },
+
+  { nav:'What it means', title:'What it means: the proposal is your project draft', minutes:5,
+    narration:['<b>What it means.</b> Your canvas and storyboard are the first sections of the project report. The project draft is due this week: problem, data set, first charts and storyboard.'],
+    fig:{label:'From today to the report', build:el=>G6.open(el,{eyebrow:'Final project',title:'Requirements, rubric and report template',what:'Sections 1–2 of the report come from today’s canvas.',href:'project.html',label:'Open the project →'})} },
+
+  { nav:'Exam takeaways', full:true, title:'Exam takeaways · Week 13', kind:'exam', minutes:5,
+    narration:['Revise the map, then check your own project against the questions.'],
+    fig:{mindmap:{center:'Plan the project',branches:[{t:'Field alignment',items:['Major and audience','Decision','KPI vs metric']},{t:'Problem framing',items:['One measurable question','Three supporting questions','Scope in and out']},{t:'Storyboard',items:['Big Idea','Sticky notes','One chart per question']}]},
+      build:el=>W.practice(el,[
+      {q:'What is the difference between a KPI and a metric?',hint:'A KPI is tied to a goal and a decision; a metric is any measure.'},
+      {q:'Rewrite “Tourism in the UAE” as a sharp project question.',hint:'Name the measure, the comparison and the period: e.g. arrivals, UAE vs GCC, 2019–2023.'},
+      {q:'What is a storyboard, and why do it before Power BI?',hint:'A plan of the story on sticky notes; it decides which charts you need before you build.'}],{label:'Show hint',prefix:''})} },
+
+  { nav:'Exit check', title:'Exit check', kind:'check', minutes:5,
+    narration:['Three quick questions.'],
+    fig:{label:'Three questions', build:el=>W.quiz(el,[
+      {q:'Which is a KPI for a café owner who wants more morning sales?',o:['Number of chairs','Sales between 7 and 11 AM per day','Number of menu colours','Number of rows in the data'],a:1,why:'It is tied to the goal (morning sales).'},
+      {q:'“Scope” in a project proposal means…',o:['the chart colours','what is in and out of the study','the final grade','the number of slides'],a:1,why:'It limits years, places and groups.'},
+      {q:'In a storyboard, each supporting question usually becomes…',o:['one chart','one data set','one slicer','one KPI card only'],a:0,why:'One visual answers one question.'}])} }
+  ]
+});
+
+</script>
+</body>
+</html>

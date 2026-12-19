@@ -117,6 +117,22 @@
         else { miss++; b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); }
       }));
     },
+    tool(el, t){
+      const box=h('div',{class:'toolcard'});
+      box.innerHTML=`<div class="tc-head"><div><span class="eyebrow">Free tool${t.account?' · '+esc(t.account):' · no account'}</span><b>${esc(t.name)}</b><span class="tc-by">${esc(t.by||'')}</span></div><a class="btn" href="${t.url}" target="_blank" rel="noopener">Open ↗</a></div>`;
+      el.appendChild(box);
+      if(t.steps){ const fl=h('div',{style:'margin-top:12px'}); el.appendChild(fl); W.flow(fl,t.steps); }
+    },
+    news(el, n){
+      const a=h('a',{class:'newscard',href:n.url,target:'_blank',rel:'noopener'});
+      a.innerHTML=`${n.img?`<img src="${n.img}" alt="${esc(n.alt||'')}" loading="lazy" onerror="this.remove()">`:''}<div><span class="eyebrow">In the news · ${esc(n.outlet)}${n.date?' · '+esc(n.date):''}</span><b>${esc(n.head)}</b>${n.dek?`<p>${n.dek}</p>`:''}<small>Read the source ↗</small></div>`;
+      el.appendChild(a);
+    },
+    photo(el, p){
+      const f=h('div',{class:'photo'});
+      f.innerHTML=`<img src="${p.src}" alt="${esc(p.alt)}" loading="lazy" onerror="this.parentNode.classList.add('noimg')"><small>${p.credit||''}${p.href?` · <a href="${p.href}" target="_blank" rel="noopener">View the original ↗</a>`:''}</small>`;
+      el.appendChild(f);
+    },
     video(el, v){
       const embed=/github\.io$|^localhost$|^127\./.test(location.hostname);
       const url=`https://www.youtube.com/watch?v=${v.id}${v.start?`&t=${v.start}s`:''}`;
@@ -187,7 +203,7 @@
   window.Lecture = { W, B, mount(cfg){
     document.title = cfg.pageTitle || document.title;
     const S = cfg.scenes; let cur = 0;
-    if(window.COURSE_CREDS && window.COURSE_CREDS.weeks[cfg.week] && !S.some(x=>x.kind==='bonus'||x.credMap))
+    if(!cfg.lab && window.COURSE_CREDS && window.COURSE_CREDS.weeks[cfg.week] && !S.some(x=>x.kind==='bonus'||x.credMap))
       S.push({ nav:'Take it further', title:'Take it further · credentials', kind:'bonus',
         narration:['Optional and free. This week\'s topic continues in a free unit: open it, learn, then come back here for a class-activity bonus.'] });
     const seen = new Set(JSON.parse(store.get('ged102-seen-'+cfg.id)||'[]'));

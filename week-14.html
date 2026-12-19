@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Week 14 · Developing Data Projects</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Schibsted+Grotesk:wght@400;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<link rel="stylesheet" href="assets/course.css?v=20261219">
+<style>
+:root{--wk:#6B4E9B;--wk-soft:rgba(107,78,155,.10);--wk-d:#BFA8E8;--wk-soft-d:rgba(191,168,232,.14)}
+.g6-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g6-two>div{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:10px 12px;font-family:var(--f-display);font-size:.9rem}
+.g6-two b{display:block;margin-bottom:4px}.g6-two .bad b{color:var(--bad,#b42318)}.g6-two .good b{color:var(--good,#1a7f37)}
+@media (max-width:620px){.g6-two{grid-template-columns:minmax(0,1fr)}}
+
+</style>
+</head>
+<body>
+<script src="assets/professor.js?v=20261219"></script>
+<script src="assets/course-data.js?v=20261219"></script>
+<script src="assets/supports.js?v=20261219"></script>
+<script src="assets/course.js?v=20261219"></script>
+<script src="assets/credentials.js?v=20261219"></script>
+<script src="assets/kb.js?v=20261219"></script>
+<script src="assets/search-index.js?v=20261219"></script>
+<script src="assets/assistant.js?v=20261219"></script>
+<script src="assets/onepage.js?v=20261219"></script>
+<script src="assets/w-extra.js?v=20261219"></script>
+<script src="assets/g106-activities.js?v=20261219"></script>
+<script src="assets/g106-week.js?v=20261219"></script>
+<script>
+const {W}=Lecture;
+Lecture.mount({
+  id:'g106-w14', course:'GED 106', week:14, short:'Week 14 · Developing Data Projects',
+  title:'Developing Data Projects: From Structure to Insight Delivery',
+  scenes:[
+  { nav:'Start here', title:'From a draft to a report people can use', minutes:5, narration:[] },
+
+  { nav:'Which title?', title:'Which chart title would you keep?', kind:'activity', minutes:5,
+    narration:['Same chart, four titles. Vote, then see why.'],
+    fig:{label:'Vote', build:el=>W.poll(el,{q:'A line chart of water bottles sold, Weeks 1–12. Best title?',opts:['Chart 2','Water sales','Water sales doubled by Week 8, then fell','Data from the hypermarket'],reveal:i=>['Says nothing about the content.','Says the topic, not the message.','A <b>message title</b>: the reader knows what to see before looking.','Says the source, not the message.'][i]})} },
+
+  { nav:'Report formatting', title:'Report formatting', minutes:10,
+    narration:['<b>Definition.</b> Report formatting is the order and look that let a reader find the answer fast: a fixed structure, clear headings, one idea per section, and design that guides the eye.','Sosulski’s design chapter: use hierarchy (what is most important is biggest), alignment and white space.'],
+    src:'Sosulski (2019), Chapter 5: The design. Klidas & Hanegan (2022), Chapter 7.',
+    fig:{label:'The project report · nine sections', html:`<div class="g6-steps">${[
+      ['Questions','Why the topic, audience, main and supporting questions'],['The data','Source, one row is…, variables'],['Cleaning','Power Query steps and why'],['Model','Tables, keys, measures'],['Dashboard','Sketch → final, one visual per question'],['Findings','Three insights, each with a number'],['Data story','Setup → insight → action'],['Peer review','10+ reviews, what you changed'],['Ethics and limits','Privacy, bias, what the data cannot tell']].map((s,i)=>`<div class="g6-step"><span>${i+1}</span><div><b>${s[0]}</b><p>${s[1]}</p></div></div>`).join('')}</div>`} },
+
+  { nav:'Storytelling with visuals', title:'Storytelling with visuals', minutes:12,
+    narration:['<b>Definition.</b> Each visual in your report makes one claim and shows the evidence. Knaflic’s rule: decide what you want the reader to see, then make it the first thing they see.','<b>Step by step:</b> message title → one highlight colour → a label on the key number → the source under the chart.'],
+    src:'Knaflic (2015), Chapters 4–6. Sosulski (2019), Chapter 3.',
+    fig:{label:'Before and after', html:`<div class="g6-two"><div class="bad"><b>Before</b>Title “Sales”. Five colours. Legend far away. No source. The reader must find the point.</div><div class="good"><b>After</b>Title “Food sales lead in all three branches”. One colour for food, grey for the rest. Labels on the bars. Source below.</div></div>`} },
+
+  { nav:'Draft feedback loop', title:'Draft feedback loop', minutes:10,
+    narration:['<b>Definition.</b> A feedback loop is a cycle: draft, get feedback, revise, check again. It is the <b>Iterate</b> step from Week 9’s decision model: you do not stop at the first version.','<b>What it means.</b> Your peer reviews (10 or more) and the instructor’s comments on the project draft are evidence for section 8 of the report: write what you changed and why.'],
+    src:'Morrow (2024), Chapter 9 (Iterate). Klidas & Hanegan (2022), Chapter 10.',
+    fig:{label:'The loop', flow:[
+      {t:'Draft',s:'version 1',d:'All nine sections, even if short.'},
+      {t:'Feedback',s:'peers + instructor',d:'I like · I wish · What if.'},
+      {t:'Revise',s:'version 2',d:'Fix the biggest issue first.'},
+      {t:'Check',s:'the rubric',d:'Every section, every mark.'},
+      {t:'Deliver',s:'final',d:'Report, dashboard, slides.'}]} },
+
+  { nav:'Rubric check', title:'Check your draft against the rubric', kind:'activity', minutes:8,
+    narration:['Tick what your draft already has. What is missing is your plan for the next lab.'],
+    fig:{label:'Self-check', build:el=>WX.ticks(el,['Main question is measurable','Source, year and link cited','Cleaning steps match the Applied Steps screenshot','Every chart has a message title','Three insights, each with a number','A recommendation: who does what','10+ peer reviews summarised','Ethics and limits written'],[[0,'start with the question'],[4,'half way: plan the rest in the lab'],[7,'almost ready'],[8,'ready for the final check']])} },
+
+  { nav:'Exam takeaways', full:true, title:'Exam takeaways · Week 14', kind:'exam', minutes:5,
+    narration:['Revise the map, then answer the questions.'],
+    fig:{mindmap:{center:'Develop the project',branches:[{t:'Report formatting',items:['Nine sections','Hierarchy','Alignment and white space']},{t:'Visual storytelling',items:['Message title','One highlight colour','Label the key number','Source']},{t:'Feedback loop',items:['Draft','Feedback','Revise','Check','Deliver']}]},
+      build:el=>W.practice(el,[
+      {q:'Rewrite the title “Monthly sales” as a message title for a chart where sales doubled after a promotion.',hint:'E.g. “Sales doubled in the month after the promotion”.'},
+      {q:'Explain the draft feedback loop in four steps.',hint:'Draft → feedback → revise → check (then deliver).'},
+      {q:'Give two design rules from Sosulski for a clear report.',hint:'Hierarchy (most important is biggest); alignment; white space.'}],{label:'Show hint',prefix:''})} },
+
+  { nav:'Exit check', title:'Exit check', kind:'check', minutes:5,
+    narration:['Three quick questions.'],
+    fig:{label:'Three questions', build:el=>W.quiz(el,[
+      {q:'A message title…',o:['names the file','says what the reader should see','lists the colours','is always a question'],a:1,why:'It states the point of the chart.'},
+      {q:'To focus attention on one bar, you should…',o:['use five bright colours','colour that bar and grey the rest','add a 3-D effect','remove the labels'],a:1,why:'One highlight colour guides the eye.'},
+      {q:'In the feedback loop, after getting feedback you…',o:['submit at once','revise, then check against the rubric','delete the draft','ask for more data'],a:1,why:'Feedback is only useful when you act on it.'}])} }
+  ]
+});
+
+</script>
+</body>
+</html>

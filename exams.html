@@ -3,37 +3,42 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>GED 106 · Exams</title>
-<meta name="description" content="GED 106 exams and revision">
+<title>Exams · GED 106</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Schibsted+Grotesk:wght@400;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
-<link rel="stylesheet" href="assets/course.css">
-<link rel="stylesheet" href="assets/portal.css">
-<style>:root{--wk:#2F55C8;--wk-soft:rgba(47,85,200,.10);--wk-d:#8AA6FF;--wk-soft-d:rgba(138,166,255,.14)}
-body{font-family:var(--f-display)}
-.pt h1.pg{font-size:clamp(2rem,6vw,3.2rem);font-weight:800;letter-spacing:-.03em;line-height:1;margin:28px 0 6px}
-</style>
+<link rel="stylesheet" href="assets/course.css?v=20261219">
+<link rel="stylesheet" href="assets/hub.css?v=20261219">
 </head>
 <body>
-<div id="hub" data-cur="exams"></div>
-<main class="pt pt-wrap" id="portal">
-<h1 class="pg">Exams</h1>
-<p class="sub">Click an assessment for what it includes. The flags open its revision.</p>
-<div class="pt-exams" id="ex"></div>
+<main class="hub">
+  <h1>Exams</h1>
+  <p class="lede">Two quizzes and a midterm, in class and on paper. Here is what each one includes and how to prepare.</p>
+  <div class="exams" id="exams"></div>
+  <h2>How to prepare</h2>
+  <p class="sub">Open “Practise &amp; remember” at the end of every lecture: one mind map and a few questions per week. Then use the practice pages.</p>
+  <div class="row"><a class="btn ghost" href="practice-quiz1.html">Quiz 1 practice →</a><a class="btn ghost" href="review.html">Midterm review →</a><a class="btn ghost" href="practice-midterm.html">Midterm practice →</a></div>
+  <p class="foot">Missed a quiz or the midterm? Email the professor the same day with your reason and official evidence. See the <a href="staff.html">FAQ</a>.</p>
 </main>
-<footer class="pt-foot">This website is interactive course support. It does not replace classes, attendance or class activities.<br> <b>Nadia</b></footer>
-<script src="assets/supports.js"></script>
-<script src="assets/course.js"></script>
-<script src="assets/kb.js"></script>
-<script src="assets/search-index.js"></script>
-<script src="assets/assistant.js"></script>
-<script src="assets/professor.js"></script>
-<script src="assets/course-info.js"></script>
-<script src="assets/portal.js"></script>
+<script src="assets/professor.js?v=20261219"></script>
+<script src="assets/course-data.js?v=20261219"></script>
+<script src="assets/credentials.js?v=20261219"></script>
+<script src="assets/supports.js?v=20261219"></script>
+<script src="assets/course.js?v=20261219"></script>
+<script src="assets/kb.js?v=20261219"></script>
+<script src="assets/search-index.js?v=20261219"></script>
+<script src="assets/assistant.js?v=20261219"></script>
+<script src="assets/hub.js?v=20261219"></script>
 <script>
-Portal.header('exams');
-Portal.examCards(document.getElementById('ex'));
+const {C,esc,dueText}=Hub; Hub.top('exams.html');
+const RANGE={quiz1:[1,4],mid:[1,7],quiz2:[9,11]};
+document.getElementById('exams').innerHTML=C.assess.filter(a=>RANGE[a.id]).map(a=>{
+  const [lo,hi]=RANGE[a.id], ws=C.weeks.filter(([n])=>n>=lo&&n<=hi);
+  return `<section class="exam-card" id="${a.id}"><span class="eyebrow">${esc(a.type)} · ${a.weight}% · Week ${a.week}</span><h3>${esc(a.name)}</h3>
+    <dl class="facts"><div><dt>When</dt><dd>${esc(dueText(a))}</dd></div><div><dt>CLO</dt><dd>${esc(a.clo)}</dd></div></dl>
+    <p>${esc(a.brief)}</p><b>What is included</b>
+    <ul>${ws.map(([n,t,,,href])=>`<li><a href="${href}">Week ${n} · ${esc(t)}</a></li>`).join('')}</ul></section>`; }).join('');
+if(location.hash){ const t=document.querySelector(location.hash); if(t) t.scrollIntoView(); }
 </script>
 </body>
 </html>

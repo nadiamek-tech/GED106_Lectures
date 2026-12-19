@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Schibsted+Grotesk:wght@400;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
-<link rel="stylesheet" href="assets/course.css">
+<link rel="stylesheet" href="assets/course.css?v=20261219">
 <style>
 :root{--wk:#7A4FB8;--wk-soft:rgba(122,79,184,.10);--wk-d:#C3A6F2;--wk-soft-d:rgba(195,166,242,.14)}
 .scroll{overflow-x:auto}
@@ -30,13 +30,18 @@ select{font:inherit;padding:4px 8px;border:1px solid var(--line);border-radius:6
 </style>
 </head>
 <body>
-<script src="assets/supports.js"></script>
-<script src="assets/course.js"></script>
-<script src="assets/credentials.js"></script>
-<script src="assets/kb.js"></script>
-<script src="assets/search-index.js"></script>
-<script src="assets/assistant.js"></script>
-<script src="assets/onepage.js"></script>
+<script src="assets/professor.js?v=20261219"></script>
+<script src="assets/course-data.js?v=20261219"></script>
+<script src="assets/supports.js?v=20261219"></script>
+<script src="assets/course.js?v=20261219"></script>
+<script src="assets/credentials.js?v=20261219"></script>
+<script src="assets/kb.js?v=20261219"></script>
+<script src="assets/search-index.js?v=20261219"></script>
+<script src="assets/assistant.js?v=20261219"></script>
+<script src="assets/onepage.js?v=20261219"></script>
+<script src="assets/w-extra.js?v=20261219"></script>
+<script src="assets/g106-activities.js?v=20261219"></script>
+<script src="assets/g106-week.js?v=20261219"></script>
 <script>
 const {W,B}=Lecture;
 
@@ -158,7 +163,7 @@ Lecture.mount({
       {q:`Explain the difference between intention and outcomes with one example.`,hint:`Intention: why data are collected (purpose, need). Outcomes: what happens to people afterwards (fair or unfair effects).`}])} },
 
   { nav:'Exit check', title:'Exit check', kind:'check', minutes:12,
-    narration:[`<strong>This week's lab:</strong> <a href="lab-07.html">Lab 7 · Basic Analytical Functions in Excel →</a>`,`Six questions.`,`<strong>Before Week 8:</strong> re-read <em>Be Data Literate</em>, Chapter 4. The <strong>Midterm</strong> is on <strong>Friday 23 October, 3 PM</strong>: use the <a href="review.html">midterm review page</a>.`],
+    narration:[`<strong>This week's lab:</strong> <a href="lab-07.html">Lab 7 · Basic Analytical Functions in Excel →</a>`,`Six questions.`,`<strong>Before Week 8:</strong> re-read <em>Be Data Literate</em>, Chapter 4. The <strong>Midterm</strong> is in <strong>Week 8</strong>: use the <a href="review.html">midterm review page</a>.`],
     fig:{label:`Six questions`, build:el=>W.quiz(el,[
       {q:`In de Montjoye et al. (2013), how many location points identified 95% of users?`,o:[`One`,`Four`,`Twenty`,`One hundred`],a:1,why:`Four points were enough for 95% of 1.5 million users.`},
       {q:`Which is the best summary of “transparency”?`,o:[`Data is encrypted`,`People are told clearly how their data will be used`,`Data is deleted`,`Charts are clear`],a:1,why:`People must know what they agree to.`},

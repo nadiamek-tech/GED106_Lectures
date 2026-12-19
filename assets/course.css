@@ -334,3 +334,25 @@ textarea,input[type=text]{width:100%;border:1px solid var(--line);background:var
 .cred-cert{margin:6px 0 0;font-size:.9rem}
 .cred-free{margin:2px 0 0;font-size:.86rem;color:var(--muted)}
 @media (max-width:560px){.cred-go li{grid-template-columns:30px minmax(0,1fr)}.cred-go li > span,.cred-go li > .btn,.cred-go li > .row{grid-column:2}}
+
+/* ported from GED 102: tool, news and photo cards; lecture contents by part */
+.newscard b{display:block;font-size:1.12rem;line-height:1.3;margin:4px 0}
+.newscard img{width:100%;max-height:260px;object-fit:cover;border-radius:8px}
+.newscard p{margin:0 0 6px;color:var(--muted);font-size:.92rem}
+.newscard small{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:var(--wk)}
+.newscard:hover{border-color:var(--wk)}
+.newscard{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;border:1px solid var(--line);border-left:4px solid var(--wk);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink);font-family:var(--f-display);background:var(--bg)}
+.photo img{width:100%;max-height:380px;object-fit:contain;border-radius:10px;background:var(--sunk)}
+.photo small{display:block;margin-top:6px;color:var(--muted);font-family:var(--f-display);font-size:.78rem}
+.photo.noimg img{display:none}
+.photo.noimg{padding:18px;border:1px dashed var(--line);border-radius:10px}
+.tc-by{font-size:.84rem;color:var(--muted)}
+.tc-head b{display:block;font-size:1.1rem}
+.tc-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-family:var(--f-display)}
+.toc li.p4 button{font-weight:700;color:var(--wk)}
+.toc li.p4{border-top:1px solid var(--line);margin-top:6px;padding-top:6px}
+.toc li.part:first-child{border-top:0;margin-top:0;padding-top:4px}
+.toc li.part{font-family:var(--f-mono);font-size:.64rem;letter-spacing:.09em;text-transform:uppercase;color:var(--wk);padding:14px 10px 4px;border-top:1px solid var(--line);margin-top:6px}
+.toc li.seen .t::after{content:" ✓";color:var(--good);font-size:.8em}
+.toolcard{border:1.5px solid var(--wk);border-radius:12px;padding:14px 16px;background:var(--wk-soft)}
+a.btn{text-decoration:none;display:inline-block}

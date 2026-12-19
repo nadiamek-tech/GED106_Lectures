@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Week 15 · Project Presentations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Schibsted+Grotesk:wght@400;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<link rel="stylesheet" href="assets/course.css?v=20261219">
+<style>
+:root{--wk:#1E7A4C;--wk-soft:rgba(30,122,76,.10);--wk-d:#7DDCA8;--wk-soft-d:rgba(125,220,168,.14)}
+.g6-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g6-two>div{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:10px 12px;font-family:var(--f-display);font-size:.9rem}
+.g6-two b{display:block;margin-bottom:4px}.g6-two .bad b{color:var(--bad,#b42318)}.g6-two .good b{color:var(--good,#1a7f37)}
+@media (max-width:620px){.g6-two{grid-template-columns:minmax(0,1fr)}}
+
+</style>
+</head>
+<body>
+<script src="assets/professor.js?v=20261219"></script>
+<script src="assets/course-data.js?v=20261219"></script>
+<script src="assets/supports.js?v=20261219"></script>
+<script src="assets/course.js?v=20261219"></script>
+<script src="assets/credentials.js?v=20261219"></script>
+<script src="assets/kb.js?v=20261219"></script>
+<script src="assets/search-index.js?v=20261219"></script>
+<script src="assets/assistant.js?v=20261219"></script>
+<script src="assets/onepage.js?v=20261219"></script>
+<script src="assets/w-extra.js?v=20261219"></script>
+<script src="assets/g106-activities.js?v=20261219"></script>
+<script src="assets/g106-week.js?v=20261219"></script>
+<script>
+const {W}=Lecture;
+Lecture.mount({
+  id:'g106-w15', course:'GED 106', week:15, short:'Week 15 · Project Presentations',
+  title:'Project Presentations',
+  scenes:[
+  { nav:'Start here', title:'Five minutes to make one decision easier', minutes:5, narration:[] },
+
+  { nav:'First 30 seconds', title:'What should the first 30 seconds say?', kind:'activity', minutes:5,
+    narration:['Your audience decides in the first 30 seconds whether to listen. Choose the best opening.'],
+    fig:{label:'Vote', build:el=>W.poll(el,{q:'Best way to open a data presentation?',opts:['“Our data set has 9,000 rows and 12 columns.”','“Hello, we are Team 4 and our topic is tourism.”','“Almost half of this café’s sales happen before 11 AM, but only one barista works then. Here is what to change.”','“Let us start with the cleaning steps.”'],reveal:i=>['Details the audience does not need yet.','Polite, but no message.','Message first: a number, a comparison and a reason to listen. This is Sosulski’s advice for presentations.','Method before message: keep it for the questions.'][i]})} },
+
+  { nav:'The structure', title:'The 5-minute structure', minutes:10,
+    narration:['<b>Definition.</b> A data presentation is a short argument: message first, then the evidence, then the action. Sosulski’s presentation chapter puts the audience and the message before the slides.'],
+    src:'Sosulski (2019), Chapter 7: The presentation.',
+    fig:{label:'Five minutes · step by step', flow:[
+      {t:'Message',s:'30 sec',d:'Your Big Idea with one number.'},
+      {t:'Question',s:'30 sec',d:'Who decides what, and why it matters.'},
+      {t:'Data',s:'30 sec',d:'Source, one row is…, one cleaning step.'},
+      {t:'Dashboard',s:'2 min',d:'Live demo: use the slicer, explain one chart choice.'},
+      {t:'Action',s:'1 min',d:'Recommendation and one limit of the data.'}]} },
+
+  { nav:'Live demo', title:'The live dashboard demo', minutes:8,
+    narration:['<b>Around us.</b> Analysts show dashboards live because the audience can see the filter change the numbers. It builds trust.','<b>Step by step:</b> open the file before class; zoom to 120%; click one slicer and say what changed; keep a PDF of the dashboard as a backup if the laptop fails.'],
+    fig:{label:'Demo checklist', html:`<div class="g6-plan"><div data-p="2"><b>Before</b><span>File open, full screen, zoom 120%, PDF backup on the desktop.</span></div><div data-p="1"><b>During</b><span>Point, click the slicer, say the new number aloud.</span></div><div data-p="3"><b>One chart choice</b><span>“We used a line because it is a change over time.”</span></div></div>`} },
+
+  { nav:'Answering questions', title:'Answering questions with numbers', minutes:8,
+    narration:['<b>Definition.</b> A good answer repeats the question, gives one number from your data, and says what it means. If you do not know, say what data would answer it.','<b>What it means.</b> In the rubric, every member speaks and answers at least one question: it is an individual mark.'],
+    fig:{label:'Weak vs strong answer', html:`<div class="g6-two"><div class="bad"><b>Weak</b>“I think people just like coffee in the morning.”</div><div class="good"><b>Strong</b>“Morning sales are 46% of the day’s total in our data. The data does not show why; a short customer survey would help.”</div></div>`} },
+
+  { nav:'Rubric', title:'How the presentation is marked', minutes:4,
+    narration:['Story and clarity (3), live dashboard demo (2), Q&A and teamwork (3): 8 marks. The report is 12 marks.'],
+    fig:{label:'Requirements and rubric', build:el=>G6.open(el,{eyebrow:'Final project',title:'Requirements, rubric and submission',what:'What to submit, file names, and the full rubric.',href:'project.html',label:'Open the project →'})} },
+
+  { nav:'Course map', full:true, title:'The whole course in one map', kind:'exam', minutes:5,
+    narration:['Fifteen weeks in one picture. Find the week each idea came from.'],
+    fig:{mindmap:{center:'GED 106',branches:[{t:'Foundations · W1–5',items:['World of data','Four pillars','Surveys','Four levels','Reading data']},{t:'Thinking · W6–8',items:['Three Cs','Five ethics principles','Common ethical problems']},{t:'Deciding · W9',items:['Ask','Acquire','Analyse','Integrate','Iterate']},{t:'Showing · W10–11',items:['Right chart','Dashboards','Data stories']},{t:'Doing · W12–15',items:['Your journey','Plan','Develop','Present']}]},
+      build:el=>W.practice(el,[
+      {q:'Which week would you revise to explain why a chart misleads?',hint:'Week 8 (misleading presentation) and Week 10 (charts).'},
+      {q:'Name the five steps of data-informed decision-making.',hint:'Ask, Acquire, Analyse, Integrate, Iterate (Week 9).'}],{label:'Show hint',prefix:''})} },
+
+  { nav:'Exit check', title:'Exit check', kind:'check', minutes:5,
+    narration:['Three quick questions.'],
+    fig:{label:'Three questions', build:el=>W.quiz(el,[
+      {q:'The first thing to say in a data presentation is…',o:['the number of rows','your message, with one number','your team members’ IDs','the cleaning steps'],a:1,why:'Message first.'},
+      {q:'During the demo you should…',o:['read the slides','use a slicer and say what changed','hide the dashboard','show only screenshots'],a:1,why:'A live filter shows the dashboard works.'},
+      {q:'A question you cannot answer: you say…',o:['nothing','a guess','which data would answer it','that the data is wrong'],a:2,why:'Honest, and it shows data thinking.'}])} }
+  ]
+});
+
+</script>
+</body>
+</html>
