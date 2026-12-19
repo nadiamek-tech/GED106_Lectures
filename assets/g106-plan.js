@@ -1,7 +1,7 @@
 /* GED 106 course system data (same shape as GED 102). Edit the SETTINGS block when details change: every page updates.
    Leave a value as '' until you have it: buttons then show "coming soon" instead of a broken link.
    Weekly topics, CLOs, lab plan and books follow the official syllabus (CST-V1). */
-window.COURSE = {
+window.G106PLAN = {
   /* ---------- SETTINGS (fill these in each semester) ---------- */
   code: 'GED 106', title: 'Smart Decisions: Data Literacy & Visualization', term: 'Academic year 2026–27',
   instructor: 'Nadia',

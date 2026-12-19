@@ -1,12 +1,12 @@
 /* GED 106 · one lecture = one page, in four parts (same design as GED 102).
-   Load after course.js and onepage.js, with course-data.js and g106-activities.js.
+   Load after course.js and onepage.js, with g106-plan.js and g106-activities.js.
    - Every week: Part 1 Lecture · Part 2 In class: activities & cases · Practise & remember. Labs stay on their own pages.
    - The in-class part (thinking routines, design thinking, storytelling) comes from g106-activities.js,
      so a week page only holds its lecture content.
    - Lesson.mount(cfg): weeks written as topics (Definition → Around us → Framework → What it means) are turned into scenes. */
 (function(){
   if(!window.Lecture) return;
-  const W=Lecture.W, esc=W.esc, C=window.COURSE||{};
+  const W=Lecture.W, esc=W.esc, C=window.G106PLAN||{};
   const store={get:k=>{ try{ return localStorage.getItem(k); }catch(e){ return null; } }, set:(k,v)=>{ try{ localStorage.setItem(k,v); }catch(e){} }};
 
   /* ---------- widgets for Part 3 ---------- */
@@ -47,6 +47,7 @@
 .rt-h span{width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;background:var(--ty,var(--wk));color:var(--bg);font-size:.75rem;font-weight:700}
 .rt-steps p{margin:6px 0;font-size:.95rem}
 .rt-steps textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit;font-size:.92rem;background:var(--bg);color:var(--ink);resize:vertical}
+.g6-src{display:block;font-size:.8rem;color:var(--muted);margin-top:6px}
 .rt-share{font-family:var(--f-display);font-size:.9rem;margin:10px 0 0}.rt-src{font-size:.78rem;color:var(--muted);margin:6px 0 0}
 .mk-bar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.mk-bar .on{background:var(--ty,var(--wk));color:var(--bg);border-color:transparent}
 .mk-chart{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:10px}.mk-chart svg{width:100%;height:auto;display:block}
@@ -105,34 +106,18 @@
       const by=[1,3,4].map(p=>[p,cfg.scenes.filter((s,i)=>i>0&&s.part===p).map(s=>s.nav)]).filter(x=>x[1].length);
       first.narration=[`Syllabus topics: <strong>${subs.map(esc).join(' · ')||esc(cfg.title)}</strong> · CLO ${esc(cfg.clo||'')}`].concat(first.intro?[first.intro]:[]);
       first.src=R.length?`<b>Read</b><ul class="g6-read">${R.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>`:'';
-      first.fig={label:'Today, in four parts', html:`<div class="g6-plan">${by.map(([p,n])=>`<div data-p="${p}"><b>${P[p]}</b><span>${n.map(esc).join(' · ')}</span></div>`).join('')}</div>`};
+      first.fig={label:'Today in class', html:`<div class="g6-plan">${by.map(([p,n])=>`<div data-p="${p}"><b>${P[p]}</b><span>${n.map(esc).join(' · ')}</span></div>`).join('')}</div>`};
     }
     return mount(cfg);
   };
 
-  /* ---------- topic-based weeks → scenes ---------- */
-  window.Lesson={ mount(cfg){
-    const S=[];
-    if(cfg.intro) S.push({ part:1, nav:'Start here', title:cfg.title, narration:[cfg.intro],
-      fig:{label:'In this lecture', html:`<ol class="g6-read">${cfg.topics.map(t=>`<li>${esc(t.title)}</li>`).join('')}</ol>`} });
-    cfg.topics.forEach(t=>{
-      if(t.def) S.push({ part:1, nav:t.title, title:t.title, narration:[t.def], fig:t.defFig?Object.assign({},t.defFig):undefined });
-      if(t.life) S.push({ part:1, type:'case', nav:'↳ Around us', title:`${t.title} · around us`, narration:[t.life.text], fig:t.life.fig?Object.assign({},t.life.fig):undefined });
-      if(t.steps) S.push({ part:1, nav:'↳ Step by step', title:`${t.title} · step by step`, full:true, narration:t.stepsNote?[t.stepsNote]:[],
-        fig:{label:t.caseLabel||'The framework, applied', html:`<div class="g6-steps">${t.steps.map((x,k)=>`<div class="g6-step"><span>${k+1}</span><div><b>${x.name}</b><p>${x.do}</p><p class="app"><i>${esc(t.caseLabel||'Applied')}:</i> ${x.app}</p></div></div>`).join('')}</div>`} });
-      if(t.meaning||t.check){ const f=t.meaning&&t.meaning.fig?Object.assign({},t.meaning.fig):{label:'Quick check'};
-        const b0=f.build; if(t.check) f.build=(el,Wx)=>{ if(b0) b0(el,Wx); const q=document.createElement('div'); q.style.marginTop='14px'; el.appendChild(q); W.quiz(q,t.check); };
-        S.push({ part:1, type:t.meaning?undefined:'practise', nav:'↳ What it means', title:`${t.title} · what it means`, narration:t.meaning?[t.meaning.text]:['Check your understanding.'], fig:f }); }
-    });
-    if(cfg.inClass) (cfg.inClass.items||[]).forEach((x,i)=>S.push({ part:3, type:'activity', nav:x.case?'Case '+x.case:'Exercise '+(i+1), title:x.title||('In class · exercise '+(i+1)),
-      narration:[x.q], fig:(x.fig||x.build)?{label:'In class', html:x.fig||'', build:x.build?(el=>x.build(el,W)):undefined}:undefined }));
-    if(cfg.inClass) S.push({ part:3, type:'activity', nav:'Model answers', title:'Model answers to the in-class exercises',
-      narration:['Try every exercise first. Then open the model answers: the password is given in class.'],
-      fig:{label:'Model answers · PDF', build:el=>G6.open(el,{eyebrow:'After class',title:'Week '+cfg.week+' · model answers',what:'Password from your professor.',href:'solutions/week-'+String(cfg.week).padStart(2,'0')+'.pdf',label:'Open the PDF ↗'})} });
-    if(cfg.takeaways) S.push({ part:4, nav:'Takeaways', title:'Takeaways', full:true, narration:[], fig:Object.assign({},cfg.takeaways) });
-    if(cfg.practice||cfg.quiz) S.push({ part:4, nav:'Practise', title:'Practise & remember', full:true, narration:['Solve on paper first, then open the model working. Easy to hard.'],
-      fig:{label:'Practise', build:el=>{ if(cfg.quiz){ const q=document.createElement('div'); el.appendChild(q); W.quiz(q,cfg.quiz); } if(cfg.practice){ const p=document.createElement('div'); p.style.marginTop='14px'; el.appendChild(p); W.practice(p,cfg.practice,{label:cfg.practiceLabel||'Show answer',prefix:''}); } }} });
-    (cfg.end||[]).forEach(x=>S.push({ part:4, nav:x.title, title:x.title, narration:x.text?[x.text]:[], fig:{html:x.html||'',build:x.build?(el=>x.build(el,W)):undefined} }));
-    return Lecture.mount({ id:'g106-w'+cfg.week, course:'GED 106', week:cfg.week, title:cfg.title, short:`Week ${cfg.week} · ${cfg.title}`, scenes:S });
-  }};
+  /* ---------- topic-based weeks (lesson engine, original design): readings + in-class activities added ---------- */
+  if(window.Lesson&&Lesson.mount){ const lm=Lesson.mount.bind(Lesson);
+    Lesson.mount=function(cfg){
+      const R=(C.readings||{})[cfg.week]; if(R) cfg.chapter='Reading: '+R.join(' · ');
+      const A=(window.G6ACT||{})[cfg.week]||[];
+      cfg.end=(cfg.end||[]).concat(A.map((a,i)=>({id:'activity-'+(i+1),title:'In class · '+a.title.replace(/^(Activity)\s*·\s*/,''),
+        text:(a.narration||[]).join(' ')+(a.src?` <span class="g6-src">${a.src}</span>`:''),
+        build:(box,Wx)=>{ const f=document.createElement('div'); box.appendChild(f); if(a.fig&&a.fig.build) a.fig.build(f,Wx); }})));
+      return lm(cfg); }; }
 })();

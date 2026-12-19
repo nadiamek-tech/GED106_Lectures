@@ -1,4 +1,4 @@
-/* GED 106 course assistant · knowledge base. From the syllabus, course-data.js and the lecture and lab pages.
+/* GED 106 course assistant · knowledge base. From the syllabus, course-info.js and the lecture and lab pages.
    q = question, k = extra words students may use, a = short answer, l = link, r = reading.
    Never add exam questions or scenarios here. Glossary terms are added automatically from search-index.js. */
 window.COURSE_KB=[
