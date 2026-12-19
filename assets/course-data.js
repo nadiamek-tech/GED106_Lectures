@@ -20,7 +20,7 @@ window.COURSE = {
   short: 'Data Literacy & Visualization',
   eyebrow: 'GED 106 · 3 credit hours · on campus',
   pages: {lectures:'lectures.html', labs:'labs.html', exams:'exams.html'},
-  blurbs: {lectures:'Weekly lectures: topics, lab, class activities, practise.', labs:'Microsoft Forms, Excel and Power BI, step by step.', exams:'Quizzes, midterm and project: what each includes.'},
+  blurbs: {lectures:'Weekly lectures: topics, class activities, practise.', labs:'Microsoft Forms, Excel and Power BI, step by step.', exams:'Quizzes, midterm and project: what each includes.'},
   navExtra: [['credentials.html','My Credentials','credentials']],
   links: {booking:'', moodle:''},
   search: q=>{ if(!window.CourseAssistant) return []; const r=CourseAssistant.search(q);
@@ -113,7 +113,7 @@ window.COURSE = {
   },
   powerbi: ['lab-powerbi.html','Power BI first steps'],
 
-  /* ---------- in-class activity models used in Part 3 ---------- */
+  /* ---------- in-class activity models (Part 2 of each lecture) ---------- */
   models: [
     ['Project Zero','Harvard Graduate School of Education. Thinking routines: short, repeatable steps that make thinking visible (See, Think, Wonder · Claim, Support, Question · Circle of Viewpoints · I used to think, Now I think).','https://pz.harvard.edu/thinking-routines'],
     ['Stanford d.school','Design thinking: empathise, define, ideate, prototype, test (empathy map, How might we, Crazy 8s, I like, I wish, What if).','https://dschool.stanford.edu/resources'],
@@ -164,11 +164,11 @@ window.COURSE = {
   faq: [
     ['How do I contact the professor?','Email {email}. Write your name, student ID and “GED 106” in the subject line.'],
     ['When are office hours?','{hours} in {office}.'],
-    ['I missed a class. What should I do?','Open that week’s lecture: read Part 1, try the lab in Part 2, then do “Practise & remember”. Bring questions to office hours.'],
+    ['I missed a class. What should I do?','Open that week’s lecture and its lab page, then do “Practise & remember”. Bring questions to office hours.'],
     ['I missed a quiz or the midterm. What happens now?','Email the professor the same day with your reason and official evidence. A make-up needs an accepted excuse under university policy.'],
     ['How is my grade calculated?','Coursework 30% (Quiz 1 and Quiz 2), lab work 30% (Excel lab assignment and weekly lab work), midterm 20%, final project 20% (report and presentation).'],
     ['What do I need for the labs?','Your CUD Microsoft 365 account: Excel, Forms, OneDrive, and Power BI Desktop from Week 10.'],
-    ['What happens in each class?','Part 1 is the lecture. Part 2 is the lab. Part 3 is in-class activities and cases. Each week ends with “Practise & remember”.'],
+    ['What happens in each class?','The lecture has the topics, then in-class activities and cases, and ends with “Practise & remember”. The lab is a separate session with its own page.'],
     ['What are the textbooks?','Morrow (2024) Be Data Literate · Klidas & Hanegan (2022) Data Literacy in Practice · Sosulski (2019) Data Visualization Made Simple. Reference books: Foreman (Data Smart) and Herzog (2016) Data Literacy.'],
     ['Can I use AI tools?','You can use AI to learn and check your understanding. The work you submit must be your own, and you must say how you used AI.'],
     ['What is the Data Nerd bonus?','Each lecture has a free unit from IBM SkillsBuild or Microsoft Learn. Finish it and send proof for a class-activity bonus. Track it on “My Credentials”.'],

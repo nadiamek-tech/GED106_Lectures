@@ -180,7 +180,7 @@ body.op-novoice #listen{display:none!important}
     endNav.innerHTML+=`<div class="op-alllinks"><a href="lectures.html">All lectures</a><a href="schedule.html">Schedule</a><a href="index.html">Course home</a></div>`;
     page.appendChild(endNav);
     /* left menu grouped by part */
-    const PARTS=cfg.parts||{1:'Part 1 · Lecture',2:'Part 2 · Lab',3:'Part 3 · In class: activities & cases',4:'Practise & remember'};
+    const PARTS=cfg.parts||{1:'Part 1 · Lecture',2:'Part 2 · Lab',3:'Part 2 · In class: activities & cases',4:'Practise & remember'};
     const side=document.createElement('nav'); side.className='op-side'; side.setAttribute('aria-label','Lecture contents');
     let lastP=null; side.innerHTML=navs.map((t,i)=>{ const p=SC[i]&&SC[i].part; const hd=p&&p!==lastP?`<h4>${esc(PARTS[p]||'')}</h4>`:''; lastP=p||lastP;
       const v={reading:'read',activity:'act',try:'try',case:'case',watch:'watch',nerd:'nerd',practise:'prac'}[types[i]];

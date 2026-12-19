@@ -1,7 +1,7 @@
 /* GED 106 · one lecture = one page, in four parts (same design as GED 102).
    Load after course.js and onepage.js, with course-data.js and g106-activities.js.
-   - Every week: Part 1 Lecture · Part 2 Lab · Part 3 In class: activities & cases · Practise & remember.
-   - Part 2 (the lab) and Part 3 (thinking routines, design thinking, storytelling) come from course-data.js and g106-activities.js,
+   - Every week: Part 1 Lecture · Part 2 In class: activities & cases · Practise & remember. Labs stay on their own pages.
+   - The in-class part (thinking routines, design thinking, storytelling) comes from g106-activities.js,
      so a week page only holds its lecture content.
    - Lesson.mount(cfg): weeks written as topics (Definition → Around us → Framework → What it means) are turned into scenes. */
 (function(){
@@ -91,7 +91,7 @@
       if(!s.type&&s.kind==='activity') s.type='activity';
       if(!s.type&&(s.kind==='check'||s.kind==='exam')) s.type='practise'; });
     if(!cfg.noExtras){
-      const add=[].concat(labScene(cfg.week),(ACT()[cfg.week]||[]).map(a=>Object.assign({part:3},a)),nerdScene(cfg.week));
+      const add=[].concat((ACT()[cfg.week]||[]).map(a=>Object.assign({part:3},a)),nerdScene(cfg.week));
       let at=S.findIndex(s=>s.part===4); if(at<0) at=S.length;
       S.splice(at,0,...add);
     }
@@ -101,8 +101,8 @@
     const first=cfg.scenes[0];
     if(first&&/^start here$/i.test(first.nav||'')&&!cfg.keepStart){
       const subs=(C.subs||{})[cfg.week]||[], R=(C.readings||{})[cfg.week]||[];
-      const P={1:'Part 1 · Lecture',2:'Part 2 · Lab',3:'Part 3 · In class',4:'Practise & remember'};
-      const by=[1,2,3,4].map(p=>[p,cfg.scenes.filter((s,i)=>i>0&&s.part===p).map(s=>s.nav)]).filter(x=>x[1].length);
+      const P={1:'Part 1 · Lecture',3:'Part 2 · In class',4:'Practise & remember'};
+      const by=[1,3,4].map(p=>[p,cfg.scenes.filter((s,i)=>i>0&&s.part===p).map(s=>s.nav)]).filter(x=>x[1].length);
       first.narration=[`Syllabus topics: <strong>${subs.map(esc).join(' · ')||esc(cfg.title)}</strong> · CLO ${esc(cfg.clo||'')}`].concat(first.intro?[first.intro]:[]);
       first.src=R.length?`<b>Read</b><ul class="g6-read">${R.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>`:'';
       first.fig={label:'Today, in four parts', html:`<div class="g6-plan">${by.map(([p,n])=>`<div data-p="${p}"><b>${P[p]}</b><span>${n.map(esc).join(' · ')}</span></div>`).join('')}</div>`};

@@ -7,32 +7,32 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Schibsted+Grotesk:wght@400;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
-<link rel="stylesheet" href="assets/course.css?v=20261219">
-<link rel="stylesheet" href="assets/hub.css?v=20261219">
+<link rel="stylesheet" href="assets/course.css?v=20261219b">
+<link rel="stylesheet" href="assets/hub.css?v=20261219b">
 </head>
 <body>
 <main class="hub">
   <h1>Lectures</h1>
-  <p class="lede">Every week has four parts: the lecture, the lab, in-class activities and cases, then “Practise &amp; remember”. Read, or press Listen.</p>
+  <p class="lede">Every week: the lecture, in-class activities and cases, then “Practise &amp; remember”. Labs have their own pages. Read, or press Listen.</p>
   <div class="wlist" id="list"></div>
   <p class="foot">Revising? Open the <a href="review.html">midterm review</a> or the <a href="practice-quiz1.html">Quiz 1 practice</a>.</p>
 </main>
-<script src="assets/professor.js?v=20261219"></script>
-<script src="assets/course-data.js?v=20261219"></script>
-<script src="assets/credentials.js?v=20261219"></script>
-<script src="assets/supports.js?v=20261219"></script>
-<script src="assets/course.js?v=20261219"></script>
-<script src="assets/kb.js?v=20261219"></script>
-<script src="assets/search-index.js?v=20261219"></script>
-<script src="assets/assistant.js?v=20261219"></script>
-<script src="assets/hub.js?v=20261219"></script>
+<script src="assets/professor.js?v=20261219b"></script>
+<script src="assets/course-data.js?v=20261219b"></script>
+<script src="assets/credentials.js?v=20261219b"></script>
+<script src="assets/supports.js?v=20261219b"></script>
+<script src="assets/course.js?v=20261219b"></script>
+<script src="assets/kb.js?v=20261219b"></script>
+<script src="assets/search-index.js?v=20261219b"></script>
+<script src="assets/assistant.js?v=20261219b"></script>
+<script src="assets/hub.js?v=20261219b"></script>
 <script>
 const {C,esc,weekDates}=Hub; Hub.top('lectures.html');
 document.getElementById('list').innerHTML=C.weeks.map(([n,t,clo,ref,href])=>{
   const tag=href?'a':'div', lab=(C.labs||{})[n], cr=window.COURSE_CREDS&&COURSE_CREDS.weeks[n];
   return `<${tag} class="wrow${href?'':' off'}"${href?` href="${href}"`:''}><span class="no">${String(n).padStart(2,'0')}</span>
     <div><h3>${esc(t)}</h3><small>${[weekDates(n),ref?'Reading: '+ref:'',clo?'CLO '+clo:''].filter(Boolean).map(esc).join(' · ')}</small>
-    ${href?`<div class="parts"><span>Lecture</span>${lab?`<span>Lab: ${esc(lab[0])}</span>`:''}<span>In class</span>${cr?`<span>Data Nerd</span>`:''}</div>`:''}</div>
+    ${href?`<div class="parts"><span>Lecture</span><span>In class</span>${cr?`<span>Data Nerd</span>`:''}</div>`:''}</div>
     <span class="go">${href?'<span class="btn">Open →</span>':'<span class="tag">Coming soon</span>'}</span></${tag}>`; }).join('');
 </script>
 </body>
